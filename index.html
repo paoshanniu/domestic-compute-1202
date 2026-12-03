@@ -320,6 +320,34 @@ window.__echartsInline = true;
     <p style="margin-top:12px"><b>为什么是“超节点”？</b>单卡性能受制程限制，中国厂商的现实解是“用系统级互联堆算力”——把几十上百张卡做成一个机柜级/机架级超节点，用工程能力补制程差距。这就是为什么这一轮行情里，“超节点”比“GPU 概念”更硬。</p>
   </div>
 
+  <h3>4.1 价值分配：谁定义系统，谁吃肉 —— 以及“差距收敛”时的反转</h3>
+  <div class="card">
+    <p>超节点不是标准服务器，它的价值分配有个隐形排序：<b>芯片厂定义系统 ＞ 系统定义者 ＞ 纯代工</b>。英伟达 NVL72、华为 CloudMatrix 384 属于“芯片厂定义系统”；中科曙光的 scaleX 属于“系统定义者”；华勤技术属于“纯代工”。</p>
+    <p>更要紧的是：<b>“靠超节点补”本身是有条件的</b>——它成立的前提是“单卡差距持续存在”。一旦国产单卡追平，堆卡的必要性下降，受益结构会跟着反转。</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>角色</th><th>代表</th><th>价值捕获</th><th>单卡差距拉大时</th><th>单卡差距收敛时</th></tr></thead>
+        <tbody>
+          <tr><td><b>芯片厂定义系统</b></td><td>华为 CloudMatrix 384 / 英伟达 NVL72</td><td class="up">最高</td><td>受限：经济性差，靠政策驱动</td><td class="up">真正受益：效率追上，量价齐升</td></tr>
+          <tr><td><b>系统定义者</b></td><td>中科曙光 scaleX</td><td>中高</td><td class="up">受益：卡越多、系统价值量越大</td><td class="up">仍受益：效率↑ → 总算力需求↑</td></tr>
+          <tr><td><b>纯代工</b></td><td>华勤技术</td><td>最低</td><td>只有“量”增，利润被摊薄</td><td class="down">反转风险：卡数减少，代工量逻辑削弱</td></tr>
+          <tr><td><b>配套</b></td><td>液冷 / 存储 / 电源</td><td>中</td><td class="up">跟随扩建，滞后 1–2 个季度</td><td class="up">单柜功率密度只升不降</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="chart7" class="chart-box" style="height:330px"></div>
+  <div class="src">评分口径：本报告框架（0–5 分），衡量“该环节在对应情景下的受益强度”，非精确测量 ｜ 整理日期 2026-12-03</div>
+
+  <div class="callout highlight">
+    <b>一句话：超节点是“差距的生意”——差距在，生意在；差距没了，生意变形。</b>所以中科曙光是“两头受益”（差距大时靠堆系统，差距小时靠效率提升带来的总量），华勤是“单边受益”（只在卡多、代工订单多时成立）。这也是为什么两者的估值方法不该一样：一个按“系统定义权”给溢价，一个只能按“代工产能”给折价。
+  </div>
+
+  <div class="callout warning">
+    <b>三个反转条件，盯住任何一条：</b>① 国产单卡 2–3 年内追平（制程或架构突破），堆卡必要性下降；② 管制放松，需求从“买不到”回到“划不划算”，超节点的政策溢价消失；③ ODM 议价权丢失——量的增长持续摊薄利润，营收涨、利润不涨。
+  </div>
+
   <div id="chart1" class="chart-box"></div>
   <div class="src">数据来源：爱股票概念指数、证券时报、九方智投 ｜ 统计区间：2026-12-02 收盘</div>
 
@@ -739,6 +767,27 @@ window.__initCharts = function () {
       ],
       label: { show: true, position: 'right', formatter: '{c}', fontSize: 11, color: '#57534e' }
     }]
+  });
+
+  init('chart7', {
+    grid: { left: 200, right: 50, top: 34, bottom: 30 },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + ' 分'; } },
+    legend: { data: ['差距拉大时', '差距收敛时'], top: 0, textStyle: { color: '#57534e', fontSize: 12 } },
+    xAxis: { type: 'value', max: 5, axisLabel: { color: '#78716c' }, splitLine: { lineStyle: { color: '#f0ede9' } } },
+    yAxis: {
+      type: 'category',
+      data: ['配套（液冷 / 存储 / 电源）', '纯代工（华勤）', '系统定义者（曙光）', '芯片（海光 / 寒武纪 / 昇腾）'],
+      axisLabel: { color: '#44403c', fontSize: 12 },
+      axisLine: { lineStyle: { color: '#e7e5e4' } }
+    },
+    series: [
+      { name: '差距拉大时', type: 'bar', barWidth: 12, itemStyle: { color: '#b91c1c' },
+        data: [4.0, 4.5, 4.5, 3.0],
+        label: { show: true, position: 'right', formatter: '{c}', fontSize: 10, color: '#991b1b' } },
+      { name: '差距收敛时', type: 'bar', barWidth: 12, itemStyle: { color: '#1d4ed8' },
+        data: [4.0, 2.0, 4.0, 5.0],
+        label: { show: true, position: 'right', formatter: '{c}', fontSize: 10, color: '#1e3a8a' } }
+    ]
   });
 
   window.addEventListener('resize', function () {
