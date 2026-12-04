@@ -348,6 +348,10 @@ window.__echartsInline = true;
     <b>三个反转条件，盯住任何一条：</b>① 国产单卡 2–3 年内追平（制程或架构突破），堆卡必要性下降；② 管制放松，需求从“买不到”回到“划不划算”，超节点的政策溢价消失；③ ODM 议价权丢失——量的增长持续摊薄利润，营收涨、利润不涨。
   </div>
 
+  <div class="callout insight">
+    <b>实证脚注（2026-12-04）：4.1 的推演，当天就被 MiniMax M4 验了一次。</b>M4 跑在昇腾 950DT 上，HBM 容量只有 GB300 的 50%、算力只有 13%，单芯片解码吞吐却做到 <b>1,589 Token/s</b>；被拿来对比的 Kimi-K3.1 跑在 GB300 上，吞吐只有它的三分之一（跨模型对比，仅作参考）。这说明“半血硬件也能赢吞吐”不是话术——<b>稀疏架构 + 解码优化 + 系统协同，把“单卡差距”从算力维度挪到了效率维度</b>。对曙光（系统定义者）是加强：差距从“卡不够强”变成“系统调度好不好”，它的价值量反而上升；对华勤（纯代工）是中性：卡数没减少、代工量还在，但利润仍被摊薄。详见第十二章。
+  </div>
+
   <div id="chart1" class="chart-box"></div>
   <div class="src">数据来源：爱股票概念指数、证券时报、九方智投 ｜ 统计区间：2026-12-02 收盘</div>
 
@@ -671,11 +675,59 @@ window.__echartsInline = true;
     <b>一句话收尾：</b>DeepInfer 是“昇腾链属于第二层受益”的加强版证据，不是新的短线催化——它发生在 10 月，12/1 是增量更新。真正该跟踪的，是<b>昇腾生态里做适配与迁移的软件商</b>和<b>承接 8+64 拓扑的超节点整机</b>，而不是一条抖音标题。
   </div>
 
+  <h2 class="section">十二、M4：从“能跑”到“被选” —— 国产芯片第一次进旗舰模型的部署清单</h2>
+
+  <div class="card">
+    <p>2026-12-04，MiniMax 发布 <b>M4</b>：2.74 万亿总参数、单 Token 激活 660 亿、百万 Token 上下文、原生多模态、开源权重。官方明确写着：已在<b>华为昇腾 950DT</b> 与<b>阿里平头哥真武 M890</b> 超节点上完成推理部署与优化。</p>
+    <p>这件事的分量不在“能跑”——国产芯片能跑开源模型已经三年了。分量在于<b>“被选”</b>：一个 2.74T 的旗舰模型，把国产芯片写进了官方发布清单，并在 README 里把设计目标写清楚——<i>“deep model–system co-design while expanding our usable compute capacity across a broader range of accelerators”</i>（用模型与系统的深度协同，把可用算力扩展到更多种类的加速器上）。<b>多芯片可用是设计目标，不是事后移植</b>，这是它跟 DeepInfer 的本质区别：前者是框架适配芯片，后者是模型从架构层就为多芯片设计。</p>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>维度</th><th>数值</th><th>怎么读</th></tr></thead>
+      <tbody>
+        <tr><td><b>规模</b></td><td>2.74T 总参 / 66B 激活</td><td>激活率 <b>2.4%</b>，比 DeepSeek-V3 的 5.5% 还稀疏一倍</td></tr>
+        <tr><td><b>上下文</b></td><td>1M Token、原生多模态</td><td>长上下文下 KV 管理是胜负手，不只是算力</td></tr>
+        <tr><td><b>昇腾实测</b></td><td>单芯片 <b>1,589 Token/s</b>（单用户 100 TPS）</td><td>折算约 <b>16 路并发/卡</b></td></tr>
+        <tr><td><b>硬件底子</b></td><td>HBM 50%、算力 13%（vs GB300）</td><td>“半血”硬件，理论算力不占优</td></tr>
+        <tr><td><b>吞吐对比</b></td><td>约为 GB300 上 Kimi-K3.1 的 <b>3 倍</b></td><td>跨模型对比，Kimi 侧数据引自 SemiAnalysis</td></tr>
+        <tr><td><b>HBM 需求</b></td><td>降 3/4（媒体口径）</td><td>架构换内存：缓解国产 HBM 紧缺，也削弱 HBM 涨价逻辑</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout insight">
+    <b>为什么算力只有 13%、吞吐反而高 3 倍？</b>解码阶段是 <b>memory-bound</b>——瓶颈在“搬权重”而不是“算乘加”。激活率 2.4% 意味着每生成一个 Token 只需搬 66B 而非 2.74T 的参数。<b>算力弱，但搬得少</b>，吞吐自然上去；再叠 1M 上下文下的 KV 复用与超节点规模，就出现了“13% 算力打出 3 倍吞吐”。换句话说：<b>决定解码速度的不是峰值算力，而是“每 Token 访存量 ÷ 访存带宽”</b>。这也是 M4 能把 HBM 需求压掉四分之三的原因。
+  </div>
+
+  <div id="chart8" class="chart-box" style="height:240px"></div>
+  <div class="src">激活参数占总参数比例（越低越稀疏）｜数据：MiniMax-M4 / DeepSeek-V3 官方模型卡；稠密模型为对照示意 ｜ 整理日期 2026-12-04</div>
+
+  <div class="callout warning">
+    <b>三个必须打的折：</b>① <b>跨模型对比</b>——M4 对的是 GB300 上的 Kimi-K3.1，不是同模型双芯片，3 倍里有多少来自芯片、多少来自稀疏度，拆不开；硬数字只有“1,589 Token/s/芯片”和“100 TPS/用户”。② <b>特定 SLA</b>——100 TPS/用户 是设定条件，batch 策略与 KV 命中率一变，倍数就变。③ <b>“部署优化”≠“规模采购”</b>——全文没有一个下单数字，这是技术验证，不是订单公告。
+  </div>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>受益线</th><th>这条新闻给的是什么</th><th>强度</th></tr></thead>
+      <tbody>
+        <tr><td><b>昇腾链</b></td><td>继 DeepSeek 后<b>第二家</b>旗舰模型把昇腾写进官方部署清单；950DT 已可实际部署，印证“年底/明年初规模供货”在推进</td><td class="up">加强（第二层受益再+1）</td></tr>
+        <tr><td><b>阿里链（新变量）</b></td><td>平头哥真武 M890 首次进入主流开源模型可用平台清单——2026-05-20 首发、训推一体、128 卡超节点配自研 ICN Switch 1.0</td><td class="up">新增关注</td></tr>
+        <tr><td><b>整机 / ODM</b></td><td>芯片平台变多、超节点形态变多 → 适配与系统集成工作量上升，“多平台适配能力”变值钱（华勤是阿里服务器供应商之一；曙光绑海光，不直接受益阿里链）</td><td>中性偏正</td></tr>
+        <tr><td><b>HBM / 存储</b></td><td>需求降 3/4 是双刃：缓解国产 HBM 紧缺、利好整机出货；但削弱“HBM 涨价”这条弹性逻辑</td><td class="down">分化</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout highlight">
+    <b>一句话：DeepInfer 证明“昇腾能跑”，M4 证明“旗舰愿意把昇腾写进清单”——前者是框架层，后者是模型层，后者更硬。</b>跟踪清单同步升级一条：<b>是否出现第三家旗舰模型把昇腾/M890 写进官方部署清单</b>。两家是偶然，三家就是趋势——这条比任何单日涨停都更能说明“第二层受益”在兑现，也正好在 12/14 集采开标前给了一个技术侧的正面注脚。
+  </div>
+
   <div class="footer">
-    <b>数据来源：</b>美国 BIS 临时最终规则（2026-11-16）；中国商务部、海关总署 2026 年第 63 号公告；新华社；路透社；证券时报；中信建投证券；开源证券；同花顺 iFinD；腾讯财经、东方财富行情；GitHub deepseek-ai/DeepInfer（Apache-2.0）；DeepSeek 官方推理部署 Q&amp;A；七牛云技术解读（2026-12-01）；公众号「星话大白」《昇腾芯片丨12月3日》引凤凰网科技（2026-12-03）。<br>
-    <b>口径说明：</b>个股价格为前复权收盘价；板块涨幅为概念指数口径；60 日高点取近 60 个交易日最高价；“4 日反弹”为 11/26 收盘至 12/2 收盘。<br>
-    <b>免责声明：</b>本报告基于公开信息整理，仅供研究参考，<b>不构成任何投资建议</b>。政策存在不确定性，相关标的估值与股价波动较大，据此操作风险自担。行情数据截至 2026-12-02 收盘；第十一章 DeepInfer 事实核对截至 2026-12-03。<br>
-    <span style="color:#a8a29e">MR.牛 · 2026-12-02 初版 / 2026-12-03 增补第十一章 · 单文件 HTML 深度报告</span>
+    <b>数据来源：</b>美国 BIS 临时最终规则（2026-11-16）；中国商务部、海关总署 2026 年第 63 号公告；新华社；路透社；证券时报；中信建投证券；开源证券；同花顺 iFinD；腾讯财经、东方财富行情；GitHub deepseek-ai/DeepInfer（Apache-2.0）；DeepSeek 官方推理部署 Q&amp;A；七牛云技术解读（2026-12-01）；公众号「星话大白」《昇腾芯片丨12月3日》引凤凰网科技（2026-12-03）；MiniMax-M4 官方仓库与模型卡（GitHub，2026-12-04）；华尔街见闻、科创板日报/财联社、网易科技（2026-12-04）。<br>
+    <b>口径说明：</b>个股价格为前复权收盘价；板块涨幅为概念指数口径；60 日高点取近 60 个交易日最高价；“4 日反弹”为 11/26 收盘至 12/2 收盘；第十二章 M4 数据为厂商公布与媒体转述，未经第三方复现。<br>
+    <b>免责声明：</b>本报告基于公开信息整理，仅供研究参考，<b>不构成任何投资建议</b>。政策存在不确定性，相关标的估值与股价波动较大，据此操作风险自担。行情数据截至 2026-12-02 收盘；第十一章 DeepInfer 事实核对截至 2026-12-03；第十二章 M4 数据截至 2026-12-04。<br>
+    <span style="color:#a8a29e">MR.牛 · 2026-12-02 初版 / 12-03 增补第十一章 / 12-04 增补第十二章 · 单文件 HTML 深度报告</span>
   </div>
 
 </div>
@@ -821,6 +873,22 @@ window.__initCharts = function () {
         data: [4.0, 2.0, 4.0, 5.0],
         label: { show: true, position: 'right', formatter: '{c}', fontSize: 10, color: '#1e3a8a' } }
     ]
+  });
+
+  init('chart8', {
+    grid: { left: 120, right: 70, top: 16, bottom: 30 },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + '%'; } },
+    xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%', color: '#78716c' }, splitLine: { lineStyle: { color: '#f0ede9' } } },
+    yAxis: { type: 'category', data: ['稠密模型（对照）', 'DeepSeek-V3', 'MiniMax M4'], axisLabel: { color: '#44403c', fontSize: 12 }, axisLine: { lineStyle: { color: '#e7e5e4' } } },
+    series: [{
+      type: 'bar', barWidth: 16,
+      data: [
+        { value: 100, itemStyle: { color: '#d6d3d1' } },
+        { value: 5.5, itemStyle: { color: '#d97706' } },
+        { value: 2.4, itemStyle: { color: '#7f1d1d' } }
+      ],
+      label: { show: true, position: 'right', formatter: '{c}%', fontSize: 11, color: '#57534e' }
+    }]
   });
 
   window.addEventListener('resize', function () {
